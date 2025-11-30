@@ -20,8 +20,6 @@
 Frontend часть проекта (index.templ) рендерится с помощью фреймворка templ для быстрой отрисовки и простоты дальнейшего масштабирования. Поэтому Вам потребуется установить фреймворк: ```go install github.com/a-h/templ/cmd/templ@latest```. 
 Для дальнейшей работы с templ см. [templ.guide](https://templ.guide/)
 
-<img src="std-cin.png" alt="ignoring std::cin" height="200">
-
 ## Контакты
 
 При возникновении любых сложностей обращайтесь:
