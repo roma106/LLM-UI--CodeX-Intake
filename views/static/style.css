@@ -1,0 +1,323 @@
+body {
+    background-color: black;
+    padding: 0;
+    margin: 0;
+}
+
+button {
+    outline: none;
+    border: none;
+    cursor: pointer;
+}
+table{
+    border-spacing: 5px;
+}
+th{
+    border-bottom: solid 1px #191919;
+}
+a{
+    color: darkgray;
+}
+
+.LLM-UI {
+    height: 100%;
+    width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.Messages {
+    color: white;
+    /* height: 2000px; */
+    margin-top: 87px;
+    padding-bottom: 150px;
+}
+
+.User-message {
+    width: 80%;
+    flex-grow: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 15px;
+    background-color: #1b1b1b;
+    box-sizing: border-box;
+    margin-bottom: 30px;
+    margin-left: 20%;
+}
+
+.User-message-text {
+    margin: 0;
+    width: 100%;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.57;
+    letter-spacing: normal;
+    text-align: left;
+    color: #fff;
+    overflow-wrap: break-word;
+}
+
+.Answer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+    border-radius: 15px;
+    background-color: transparent;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.57;
+    letter-spacing: normal;
+    padding-bottom: 40px;
+}
+.Answer-thinking-container{
+    color: #777777;
+    width: 100%;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 0;
+}
+.Answer-thinking-container > summary::marker {
+    display: none;
+}
+.Answer-thinking-container > summary::-webkit-details-marker {
+    display: none;
+}
+.Answer-thinking-summary{
+    user-select: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    padding-bottom: 6px;
+    cursor: pointer;
+}
+.Answer-thinking-label{
+    user-select: none;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.57;
+    letter-spacing: normal;
+    text-align: left;
+    color: #777;
+    background: linear-gradient(108deg,#777, #ffffff, #777, #777, #777);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: thinking-flow 2s linear infinite;
+    margin: 0;
+}
+.Answer-thinking-label-no-anim{
+    -webkit-text-fill-color: #777;
+    animation: none;
+    background: none;
+    background-clip: initial;
+}
+@keyframes thinking-flow {
+  from {background-position: 0% center}         
+  to {background-position: -200% center}
+}
+.Answer-thinking-arrow{
+    transform: rotate(0deg);
+}
+.Answer-thinking-arrow-opened{
+    transform: rotate(180deg);
+}
+.Answer-thinking-text{
+    flex-grow: 1;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.57;
+    letter-spacing: normal;
+    text-align: left;
+    color: #777;
+}
+
+.Answer-code-container {
+  margin: 16px 0;
+  background: #0e0e0e;
+  border-radius: 10px;
+  padding: 0;
+  border: 1px solid #222;
+}
+
+.Answer-code-lang {
+  font-size: 12px;
+  color: #777;
+  padding: 8px 16px;
+  background: #000;
+  border-bottom: 1px solid #222;
+  border-radius: 10px 10px 0 0;
+  letter-spacing: 0.03em;
+}
+
+.Answer-code-container pre {
+  padding: 12px;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.Answer-code-container code {
+  color: #eee;
+  font-family: "Fira Code", monospace;
+  font-size: 13px;
+}
+
+
+
+form {
+    position: fixed;
+    box-sizing: border-box;
+    bottom: 57px;
+    width: 600px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: solid 1px #191919;
+    background-color: #0e0e0e;
+    z-index: 11;
+}
+
+.Ask-anything {
+    width: 86px;
+    height: 22px;
+    flex-grow: 0;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.57;
+    letter-spacing: normal;
+    text-align: left;
+    color: #777;
+    position: absolute;
+    user-select: none;
+}
+
+.Ask-anything-hidden {
+    display: none;
+}
+
+.Ask-input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 100%;
+    min-height: 20px;
+    resize: none;
+    background: none;
+    outline: none;
+    border: none;
+    color: white;
+    font-family: Inter;
+    font-size: 14px;
+    scrollbar-width: 6px;
+    scrollbar-color: #b8b8b8 #e0e0e0;
+    z-index: 2;
+}
+
+.footer {
+    height: 28px;
+    align-self: stretch;
+    flex-grow: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0;
+}
+
+.Attach-button {
+    width: 86px;
+    height: 28px;
+    flex-grow: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 11px;
+    border-radius: 16px;
+    border: solid 1px #191919;
+    background-color: transparent;
+}
+
+.Attach {
+    width: 44px;
+    height: 22px;
+    flex-grow: 0;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.57;
+    letter-spacing: normal;
+    text-align: left;
+    color: #777;
+}
+
+.Send-button {
+    width: 77px;
+    height: 28px;
+    flex-grow: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 11px;
+    border-radius: 16px;
+    background-color: #fff;
+}
+
+.Send {
+    width: 35px;
+    height: 22px;
+    flex-grow: 0;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.57;
+    letter-spacing: normal;
+    text-align: left;
+    color: var(--black);
+}
+
+.Form-shadow {
+    position: fixed;
+    box-sizing: border-box;
+    bottom: 0;
+    z-index: 9;
+    width: 600px;
+    height: 180px;
+    background: linear-gradient(0deg,rgb(0, 0, 0) 90%, rgba(0, 0, 0, 0) 100%);
+}
